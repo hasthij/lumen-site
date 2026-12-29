@@ -3,11 +3,14 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Lumen: clock, launcher and clear taskbar for Windows 11</title>
-<meta name="description" content="One small native Windows 11 app that replaces Rainmeter, PowerToys Run and TranslucentTB. Up to 40 MB of RAM.">
+<title>Lumen: clock, launcher, dock and top bar for Windows 11</title>
+<meta name="description" content="One small native Windows 11 app: a Rainmeter-compatible clock, launcher, clear taskbar, island, notification stack, macOS-style Dock and top bar. Up to 40 MB of RAM.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&family=Geist+Mono:wght@400;500;600&display=swap" rel="stylesheet">
 <meta name="theme-color" content="#000000">
 <link rel="icon" href="logo.svg" type="image/svg+xml">
-<link rel="stylesheet" href="style.css?v=8">
+<link rel="stylesheet" href="style.css?v=9">
 </head>
 <body>
 
@@ -26,10 +29,12 @@
   </a>
   <nav aria-label="Primary">
     <a href="#modules">Modules</a>
+    <a href="#dock">Dock</a>
+    <a href="#topbar">Top bar</a>
     <a href="#island">Island</a>
     <a href="#settings">Settings</a>
-    <a href="#performance">Performance</a>
-    <a class="btn btn-sm" href="https://github.com/hasthij/Lumen/releases/latest">Download</a>
+    <a href="#faq">FAQ</a>
+    <a class="btn btn-sm" href="https://github.com/hasthij/Lumen/releases/latest/download/LumenSetup.exe" download>Download</a>
   </nav>
 </header>
 
@@ -40,11 +45,14 @@
       <span class="ln"><span>Your whole desktop.</span></span>
       <span class="ln"><span>One small app.</span></span>
     </h1>
-    <p class="lead reveal" style="--d:.45s">Lumen is a native clock, launcher, clear taskbar, island and notification stack. It replaces Rainmeter, PowerToys Run and TranslucentTB in up to 40&nbsp;MB of RAM.</p>
+    <p class="lead reveal" style="--d:.45s">Lumen is a native clock, launcher, clear taskbar, island and notification stack, with a macOS-style Dock and top bar. It replaces Rainmeter, PowerToys Run and TranslucentTB in up to 40&nbsp;MB of RAM.</p>
     <div class="cta reveal" style="--d:.6s">
-      <a class="btn" href="https://github.com/hasthij/Lumen/releases/latest">Download for Windows <span class="arr" aria-hidden="true">→</span></a>
+      <a class="btn" href="https://github.com/hasthij/Lumen/releases/latest/download/LumenSetup.exe" download>Download LumenSetup.exe <span class="arr" aria-hidden="true">↓</span></a>
       <a class="btn btn-ghost" href="https://github.com/hasthij/Lumen">Source on GitHub</a>
     </div>
+    <ul class="facts reveal" style="--d:.7s" aria-label="Release facts">
+      <li>Latest release v0.7.4</li><li>4.9&nbsp;MB installer</li><li>Windows 11</li><li>No admin rights</li><li>Apache-2.0</li>
+    </ul>
 
     <figure class="desk" data-in>
       <div class="wall"></div>
@@ -63,7 +71,7 @@
     <p class="cap reveal">Screenshots of the running app.</p>
   </section>
 
-  <div class="marquee" aria-hidden="true"><div class="track"><span>Replaces Rainmeter</span><i></i><span>Replaces PowerToys Run</span><i></i><span>Replaces TranslucentTB</span><i></i><span>Native Rust</span><i></i><span>Up to 40 MB of RAM</span><i></i><span>No admin rights</span><i></i><span>Replaces Rainmeter</span><i></i><span>Replaces PowerToys Run</span><i></i><span>Replaces TranslucentTB</span><i></i><span>Native Rust</span><i></i><span>Notification stack</span><i></i><span>Up to 40 MB of RAM</span><i></i><span>No admin rights</span><i></i></div></div>
+  <div class="marquee" aria-hidden="true"><div class="track"><span>Replaces Rainmeter</span><i></i><span>Replaces PowerToys Run</span><i></i><span>Replaces TranslucentTB</span><i></i><span>Native Rust</span><i></i><span>Up to 40 MB of RAM</span><i></i><span>No admin rights</span><i></i><span>Replaces Rainmeter</span><i></i><span>Replaces PowerToys Run</span><i></i><span>Replaces TranslucentTB</span><i></i><span>Native Rust</span><i></i><span>Dock with genie minimize</span><i></i><span>macOS-style top bar</span><i></i><span>Notification stack</span><i></i><span>Up to 40 MB of RAM</span><i></i><span>No admin rights</span><i></i></div></div>
 
   <section class="scrolly" id="demo" aria-label="Lumen in use">
     <div class="pin wrap">
@@ -122,7 +130,64 @@
         <p>A macOS-style notification stack with real backdrop blur, app and avatar pictures, and your native sounds kept. The Windows banner is hidden.</p>
         <p class="spec">Stacked<br><span>blur, avatars, sounds</span></p>
       </article>
+      <article class="row reveal">
+        <span class="num">05</span>
+        <div><h3>Dock <em class="tag">Next release</em></h3><p class="from">Replaces the Windows taskbar</p></div>
+        <p>A macOS-style Dock with magnification, a genie minimize, kept folders that fan out, running dots and right-click menus. It can hide the Windows taskbar.</p>
+        <p class="spec">25 MB<br><span>own thread, 0.16% core</span></p>
+      </article>
+      <article class="row reveal">
+        <span class="num">06</span>
+        <div><h3>Top bar <em class="tag">Next release</em></h3><p class="from">Adds a menu bar</p></div>
+        <p>A menu bar across the top: logo menu, app menus, battery, volume, search, privacy indicators and a clock. Dark, Light, Clear glass or Solid.</p>
+        <p class="spec">5.6 MB<br><span>slides away when covered</span></p>
+      </article>
     </div>
+  </section>
+
+  <section class="wrap section" id="dock">
+    <header class="sec-head">
+      <p class="label reveal">Dock <em class="tag">Next release</em></p>
+      <h2 class="reveal">A Dock that feels like it belongs.</h2>
+      <p class="lead reveal">Pin your apps, watch the icons swell under the mouse and minimize windows with a genie. Off by default, one toggle to turn on.</p>
+    </header>
+    <div class="showcase strip reveal">
+      <div class="backdrop" aria-hidden="true"></div>
+      <div class="shot-one"><img src="shots/dock.png" alt="The Lumen Dock with Start, Search, apps, a folder, the system tray, Recycle Bin and clock"></div>
+    </div>
+    <ul class="feats">
+      <li class="reveal"><h3>Magnify and glide</h3><p>Icons grow under the mouse with a size, reach and speed you set. Left, bottom or right edge, and it hides when a window covers it.</p></li>
+      <li class="reveal" style="--d:.1s"><h3>Genie minimize</h3><p>Windows pour into the Dock like macOS, or scale, or just disappear. Minimized windows keep a live preview as their own Dock item.</p></li>
+      <li class="reveal" style="--d:.2s"><h3>Built-in icons</h3><p>Start, Search, the system tray, a Recycle Bin you can drop files on, and a clock. Running dots, recent apps and names are optional.</p></li>
+      <li class="reveal"><h3>Folders that fan out</h3><p>Keep a folder in the Dock and its newest files spring out as a fan or a stack. Drag files onto any icon to open them with it.</p></li>
+      <li class="reveal" style="--d:.1s"><h3>Right-click everything</h3><p>Keep in Dock, Open at Login, Change Icon, Show in Folder, Force Quit and Empty Recycle Bin, in a menu that matches the Dock glass.</p></li>
+      <li class="reveal" style="--d:.2s"><h3>Glass you can tune</h3><p>Blur, tint amount, hue, brightness, corner radius and edge gap. Keyboard control with Ctrl + Alt + F3 and the arrow keys.</p></li>
+    </ul>
+  </section>
+
+  <section class="wrap section" id="topbar">
+    <header class="sec-head">
+      <p class="label reveal">Top bar <em class="tag">Next release</em></p>
+      <h2 class="reveal">A menu bar for Windows.</h2>
+      <p class="lead reveal">App menus, a logo menu with Task Manager and power actions, and status icons that match the glass of the bar.</p>
+    </header>
+    <div class="showcase strip reveal">
+      <div class="backdrop" aria-hidden="true"></div>
+      <div class="shot-one bar"><img src="shots/topbar.png" alt="The Lumen top bar with logo, app menu, battery, volume, search and clock"></div>
+      <div class="menus">
+        <figure><img src="shots/menu-logo.png" alt="The logo menu: About This PC, System Settings, Task Manager, Sleep, Restart, Shut Down" loading="lazy"><figcaption>Logo menu</figcaption></figure>
+        <figure><img src="shots/menu-file.png" alt="The File menu" loading="lazy"><figcaption>File menu</figcaption></figure>
+        <figure><img src="shots/menu-window.png" alt="The Window menu" loading="lazy"><figcaption>Window menu</figcaption></figure>
+      </div>
+    </div>
+    <ul class="feats">
+      <li class="reveal"><h3>Menus that match the bar</h3><p>Dropdowns take the exact tint of the bar, so a clear bar never sits over a mismatched grey menu.</p></li>
+      <li class="reveal" style="--d:.1s"><h3>Four looks</h3><p>Dark, Light, Clear glass and Solid presets, then tint amount, hue, brightness and blur. Ink turns dark on a bright bar.</p></li>
+      <li class="reveal" style="--d:.2s"><h3>Status icons</h3><p>Battery with a percentage, clock, search, volume, and a privacy dot when the microphone or camera is in use.</p></li>
+      <li class="reveal"><h3>Hides when it should</h3><p>Never, when covered or always, with a slide. It stays quiet over full screen games.</p></li>
+      <li class="reveal" style="--d:.1s"><h3>Task Manager one click away</h3><p>The logo menu opens Task Manager, Start, Recent Items and the lock screen, and handles sleep, restart and shut down.</p></li>
+      <li class="reveal" style="--d:.2s"><h3>Taskbar looks, too</h3><p>The Taskbar page also tints the Start menu and the notification centre to match.</p></li>
+    </ul>
   </section>
 
   <section class="wrap section" id="island">
@@ -149,6 +214,24 @@
     </ul>
   </section>
 
+  <section class="wrap section" id="new">
+    <header class="sec-head">
+      <p class="label reveal">New in 0.7</p>
+      <h2 class="reveal">Small app, steady updates.</h2>
+      <p class="lead reveal">The last few releases, in the order they shipped.</p>
+    </header>
+    <ul class="feats four">
+      <li class="reveal"><span class="ver">0.7.4</span><h3>Microphone controls</h3><p>Mic volume and mute with global shortcuts, plus output and input device pickers on the Sound tab.</p></li>
+      <li class="reveal" style="--d:.08s"><span class="ver">0.7.4</span><h3>Slider colours</h3><p>Every slider gets its own colour from a spectrum picker, and the island is tidier.</p></li>
+      <li class="reveal" style="--d:.16s"><span class="ver">0.7.4</span><h3>Clipboard cards</h3><p>Horizontal cards with a count setting and smooth glide scrolling. Text dragged out stays text.</p></li>
+      <li class="reveal" style="--d:.24s"><span class="ver">0.7.4</span><h3>Launcher preview</h3><p>A list with a preview pane, and files dragged over the island are no longer added to Launch.</p></li>
+      <li class="reveal"><span class="ver">0.7.3</span><h3>Skins behave</h3><p>Skins stay visible while you move them, sit below apps and are no longer cut off. Fixes for .rmskin import.</p></li>
+      <li class="reveal" style="--d:.08s"><span class="ver">0.7.1</span><h3>Quiet over games</h3><p>Lumen hides and idles over fullscreen games, borderless ones too, with a Pause in fullscreen toggle.</p></li>
+      <li class="reveal" style="--d:.16s"><span class="ver">0.7.4</span><h3>Live System graphs</h3><p>CPU, memory and disk graphs side by side, updating twice a second.</p></li>
+      <li class="reveal" style="--d:.24s"><span class="ver">0.7.2</span><h3>Apache-2.0</h3><p>Relicensed from GPL, so you can use and build on Lumen with fewer strings.</p></li>
+    </ul>
+  </section>
+
   <section class="wrap section" id="settings">
     <header class="sec-head">
       <p class="label reveal">Settings</p>
@@ -162,6 +245,8 @@
         <div class="shot" data-t="Island"><img src="shots/settings-island.png" alt="Lumen settings, Island page" loading="lazy"></div>
         <div class="shot" data-t="Launcher"><img src="shots/settings-launcher.png" alt="Lumen settings, Launcher page" loading="lazy"></div>
         <div class="shot" data-t="Taskbar"><img src="shots/settings-taskbar.png" alt="Lumen settings, Taskbar page" loading="lazy"></div>
+        <div class="shot" data-t="Dock"><img src="shots/settings-dock.png" alt="Lumen settings, Dock page" loading="lazy"></div>
+        <div class="shot" data-t="Top bar"><img src="shots/settings-topbar.png" alt="Lumen settings, Top bar page" loading="lazy"></div>
       </div>
       <div class="seg" role="tablist" aria-label="Settings pages"></div>
     </div>
@@ -184,29 +269,46 @@
     </div>
   </section>
 
+  <section class="wrap section" id="faq">
+    <header class="sec-head">
+      <p class="label reveal">FAQ</p>
+      <h2 class="reveal">Questions people ask first.</h2>
+    </header>
+    <div class="faq reveal">
+      <details><summary>Does it need admin rights?</summary><p>No. The installer sets Lumen up for your account only, and it removes cleanly from Apps and features.</p></details>
+      <details><summary>Will it slow down my games?</summary><p>No. Lumen hides and idles over fullscreen games, including borderless ones. You can turn that off with Pause in fullscreen.</p></details>
+      <details><summary>Does the Dock or top bar replace Explorer?</summary><p>No. They are separate windows and both are off by default. Hiding the Windows taskbar is a Dock setting you can switch off.</p></details>
+      <details><summary>Can I use my Rainmeter skins?</summary><p>Yes. The clock draws skins natively, and .rmskin files can be imported.</p></details>
+      <details><summary>Why does SmartScreen warn me?</summary><p>The files are not code-signed yet. Choose More info, then Run anyway. The source is on GitHub if you want to build it yourself.</p></details>
+      <details><summary>Does it send my data anywhere?</summary><p>Only one lookup: if a media player publishes no cover, Lumen searches online using the artist and title and nothing else.</p></details>
+    </div>
+  </section>
+
   <section class="wrap section" id="install">
     <header class="sec-head">
       <p class="label reveal">Install</p>
       <h2 class="reveal">Run one file.</h2>
     </header>
     <ol class="steps">
-      <li class="reveal"><span class="num">1</span><div><h3>Download LumenSetup.exe</h3><p>From the latest GitHub release. Installs for your account only.</p></div></li>
+      <li class="reveal"><span class="num">1</span><div><h3>Download LumenSetup.exe</h3><p>It is a 4.9 MB file from the latest GitHub release. Installs for your account only.</p></div></li>
       <li class="reveal"><span class="num">2</span><div><h3>Run it</h3><p>The files aren’t code-signed yet. If SmartScreen warns, choose More info, then Run anyway.</p></div></li>
       <li class="reveal"><span class="num">3</span><div><h3>Press Alt + Space</h3><p>Open settings from the tray icon. Uninstall any time from Apps and features.</p></div></li>
     </ol>
     <div class="cta reveal">
-      <a class="btn" href="https://github.com/hasthij/Lumen/releases/latest">Download for Windows <span class="arr" aria-hidden="true">→</span></a>
+      <a class="btn" href="https://github.com/hasthij/Lumen/releases/latest/download/LumenSetup.exe" download>Download LumenSetup.exe <span class="arr" aria-hidden="true">↓</span></a>
+      <a class="btn btn-ghost" href="https://github.com/hasthij/Lumen/releases/latest/download/Lumen-portable.zip" download>Portable zip, 1.9 MB</a>
+      <a class="btn btn-ghost" href="https://github.com/hasthij/Lumen/releases">All releases</a>
     </div>
   </section>
 </main>
 
 <footer class="foot wrap">
   <a class="brand" href="#top"><svg class="mark" viewBox="0 0 64 64" aria-hidden="true"><rect width="64" height="64" rx="15.4" fill="#000" stroke="#2a2a2a" stroke-width="1.5"/><use href="#beam" fill="#fff"/></svg><span>Lumen</span></a>
-  <p>Apache-2.0 · v0.7.2</p>
+  <p>Apache-2.0 · v0.7.4</p>
   <a href="https://github.com/hasthij/Lumen">GitHub</a>
 </footer>
 <script>window.va=window.va||function(){(window.vaq=window.vaq||[]).push(arguments)};</script>
 <script defer src="/_vercel/insights/script.js"></script>
-<script src="main.js?v=8"></script>
+<script src="main.js?v=9"></script>
 </body>
 </html>

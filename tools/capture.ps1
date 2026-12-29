@@ -45,9 +45,23 @@ foreach ($set in @(@('a','spotify'), @('b','=24*7+3'))) {
 }
 
 # Settings window, every page
-foreach ($p in 'general','appearance','island','launcher','taskbar') {
-  $bmp = Join-Path $tmp "settings-$p.bmp"
+# Dock and top bar (built from the next-release branch; the bar names an app so no personal window title shows)
+$bmp = Join-Path $tmp 'dock.bmp'
+& $exe --dock-snapshot $bmp
+if ($LASTEXITCODE -eq 0) { node (Join-Path $PSScriptRoot 'bmp2png.mjs') $bmp (Join-Path $shots 'dock.png') 24 }
+$bmp = Join-Path $tmp 'topbar.bmp'
+& $exe --topbar-snapshot $bmp Safari
+if ($LASTEXITCODE -eq 0) { node (Join-Path $PSScriptRoot 'bmp2png.mjs') $bmp (Join-Path $shots 'topbar.png') 0 }
+foreach ($m in 'logo','file','window') {
+  $bmp = Join-Path $tmp "menu-$m.bmp"
+  & $exe --topbar-snapshot $bmp Safari $m
+  if ($LASTEXITCODE -eq 0) { node (Join-Path $PSScriptRoot 'bmp2png.mjs') $bmp (Join-Path $shots "menu-$m.png") 16 }
+}
+
+foreach ($p in 'general','appearance','island','launcher','taskbar','dock:general','topbar:general') {
+  $name = $p.Split(':')[0]
+  $bmp = Join-Path $tmp "settings-$name.bmp"
   & $exe --settings-snapshot $p $bmp
-  if ($LASTEXITCODE -eq 0) { node (Join-Path $PSScriptRoot 'bmp2png.mjs') $bmp (Join-Path $shots "settings-$p.png") 0 }
+  if ($LASTEXITCODE -eq 0) { node (Join-Path $PSScriptRoot 'bmp2png.mjs') $bmp (Join-Path $shots "settings-$name.png") 0 }
 }
 Write-Host "Done. Screenshots in $shots"
